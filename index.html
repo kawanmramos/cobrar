@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Central de Regularização Financeira</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #08090c;
+    color: #eeeeee;
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+.header {
+    background: #a40000;
+    padding: 18px;
+    text-align: center;
+    font-weight: bold;
+    letter-spacing: 2px;
+    border-radius: 8px 8px 0 0;
+}
+
+.panel {
+    background: #15171c;
+    border: 1px solid #34363d;
+    padding: 25px;
+}
+
+.subtitle {
+    color: #999;
+    line-height: 1.6;
+}
+
+h1 {
+    font-size: 30px;
+    margin-top: 10px;
+}
+
+h2 {
+    color: #ff4444;
+}
+
+h3 {
+    color: #ff5555;
+}
+
+.tag {
+    color: #ff5555;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.amount {
+    text-align: center;
+    background: #250d0d;
+    border: 1px solid #661515;
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 8px;
+}
+
+.amount h2 {
+    font-size: 55px;
+    margin: 12px 0;
+}
+
+.status {
+    background: #641111;
+    color: #ffaaaa;
+    padding: 8px 12px;
+    display: inline-block;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.info {
+    background: #202228;
+    border: 1px solid #363840;
+    padding: 16px;
+    border-radius: 7px;
+}
+
+.info small {
+    color: #888;
+    display: block;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    font-size: 11px;
+}
+
+.info strong {
+    font-size: 17px;
+}
+
+.counter {
+    background: #270d0d;
+    border: 1px solid #7b2020;
+    padding: 22px;
+    margin-top: 20px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.counter .number {
+    font-size: 42px;
+    font-weight: bold;
+    color: #ff4444;
+    margin: 12px 0;
+}
+
+.counter p {
+    color: #ccc;
+    line-height: 1.6;
+}
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 25px;
+}
+
+.tabs button {
+    flex: 1;
+    min-width: 120px;
+    padding: 12px;
+    background: #292b32;
+    color: white;
+    border: 1px solid #40424a;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.tabs button.active {
+    background: #a90000;
+    border-color: #ff4444;
+}
+
+.tab-content {
+    display: none;
+    padding: 20px 5px;
+    line-height: 1.7;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.timeline {
+    border-left: 3px solid #a90000;
+    padding-left: 18px;
+    margin-left: 8px;
+}
+
+.event {
+    margin: 20px 0;
+}
+
+.event strong {
+    color: #fff;
+}
+
+.event p {
+    color: #aaa;
+}
+
+.notice {
+    background: #271616;
+    border: 1px solid #672020;
+    padding: 18px;
+    border-radius: 7px;
+    margin-top: 20px;
+    line-height: 1.7;
+}
+
+button.action {
+    width: 100%;
+    padding: 17px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.pay {
+    background: #dc2020;
+    color: white;
+}
+
+.pay:hover {
+    background: #ff3030;
+}
+
+.decline {
+    background: #303239;
+    color: white;
+}
+
+#response {
+    display: none;
+    background: #292a30;
+    border-left: 3px solid #ff4444;
+    padding: 18px;
+    margin-top: 18px;
+    line-height: 1.7;
+}
+
+textarea {
+    width: 100%;
+    min-height: 220px;
+    background: #0d0e12;
+    color: white;
+    border: 1px solid #444;
+    padding: 15px;
+    border-radius: 6px;
+    font-family: Arial;
+    line-height: 1.7;
+    resize: vertical;
+}
+
+.edit-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.edit-buttons button {
+    flex: 1;
+    padding: 12px;
+    background: #33353d;
+    color: white;
+    border: 1px solid #444;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.footer {
+    text-align: center;
+    color: #666;
+    font-size: 11px;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+a {
+    color: #ff7070;
+}
+
+@media(max-width:600px) {
+    body {
+        padding: 10px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .amount h2 {
+        font-size: 43px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .counter .number {
+        font-size: 34px;
+    }
+}
+
+/* ===== MODAL PIX ===== */
+
+.pix-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0,0,0,.86);
+    padding: 18px;
+    overflow-y: auto;
+    align-items: center;
+    justify-content: center;
+}
+
+.pix-overlay.open {
+    display: flex;
+}
+
+.pix-box {
+    width: 100%;
+    max-width: 430px;
+    background: #15171c;
+    border: 1px solid #34363d;
+    border-radius: 10px;
+    padding: 24px;
+    text-align: center;
+}
+
+.pix-box h2 {
+    margin-top: 0;
+}
+
+.pix-amount {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 14px 0;
+}
+
+.pix-qr {
+    width: 230px;
+    height: 230px;
+    margin: 18px auto;
+    padding: 10px;
+    background: white;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pix-qr img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.pix-placeholder {
+    color: #555;
+    font-size: 13px;
+    display: none;
+}
+
+.pix-code-label {
+    color: #999;
+    text-align: left;
+    font-size: 12px;
+    margin: 12px 0 6px;
+}
+
+.pix-code {
+    background: #0d0e12;
+    border: 1px solid #444;
+    border-radius: 6px;
+    padding: 12px;
+    text-align: left;
+    color: #ccc;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+    max-height: 100px;
+    overflow-y: auto;
+    min-height: 42px;
+}
+
+.pix-copy {
+    width: 100%;
+    padding: 14px;
+    background: #16803c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.pix-close {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background: #303239;
+    color: white;
+    border: 1px solid #40424a;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.pix-feedback {
+    color: #25d366;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+    CENTRAL PARTICULAR DE REGULARIZAÇÃO FINANCEIRA
+</div>
+
+<div class="panel">
+
+<div class="tag">
+    REGISTRO PARTICULAR Nº 001
+</div>
+
+<h1>Pendência financeira em aberto</h1>
+
+<p class="subtitle">
+    Registro informativo de valor emprestado, prazo acordado,
+    situação atual e possibilidade de regularização voluntária.
+</p>
+
+<!-- VALOR -->
+
+<div class="amount">
+
+    <div>VALOR ORIGINAL PENDENTE</div>
+
+    <h2>R$ 50,00</h2>
+
+    <span class="status" id="status">
+        ● PENDÊNCIA EM ABERTO
+    </span>
+
+</div>
+
+<!-- INFORMAÇÕES -->
+
+<div class="grid">
+
+    <div class="info">
+        <small>Identificação</small>
+        <strong>Gilberto Machado Silveira</strong>
+    </div>
+
+    <div class="info">
+        <small>Valor original</small>
+        <strong>R$ 50,00</strong>
+    </div>
+
+    <div class="info">
+        <small>Data do empréstimo</small>
+        <strong>04/10/2026</strong>
+    </div>
+
+    <div class="info">
+        <small>Prazo acordado</small>
+        <strong>07/10/2026</strong>
+    </div>
+
+    <div class="info">
+        <small>Juros cobrados</small>
+        <strong>0%</strong>
+    </div>
+
+    <div class="info">
+        <small>Multa aplicada</small>
+        <strong>R$ 0,00</strong>
+    </div>
+
+</div>
+
+<!-- CONTADOR DE ATRASO -->
+
+<div class="counter">
+
+    <h3>⏱ TEMPO DECORRIDO DESDE O VENCIMENTO</h3>
+
+    <div class="number" id="delay">
+        Calculando...
+    </div>
+
+    <p>
+        Contagem automática desde 07/10/2026.
+        O valor original permanece inalterado.
+    </p>
+
+</div>
+
+<!-- CONTAGEM REGRESSIVA -->
+
+<div class="counter">
+
+    <h3>⚖️ PRAZO PARA REGULARIZAÇÃO VOLUNTÁRIA</h3>
+
+    <div class="number" id="deadline">
+        Calculando...
+    </div>
+
+    <p>
+        Prazo estipulado para tentativa de resolução
+        voluntária: <strong>07/01/2027</strong>.
+    </p>
+
+    <p id="deadlineMessage"></p>
+
+</div>
+
+<!-- ABAS -->
+
+<div class="tabs">
+
+    <button class="active" onclick="openTab('history',this)">
+        Histórico
+    </button>
+
+    <button onclick="openTab('description',this)">
+        Descrição
+    </button>
+
+    <button onclick="openTab('conditions',this)">
+        Condições
+    </button>
+
+    <button onclick="openTab('simulation',this)">
+        Simulação
+    </button>
+
+    <button onclick="openTab('legal',this)">
+        Juizado / Legal
+    </button>
+
+</div>
+
+<!-- HISTÓRICO -->
+
+<div id="history" class="tab-content active">
+
+<h3>📋 Histórico da pendência</h3>
+
+<div class="timeline">
+
+    <div class="event">
+        <strong>04/10/2026 — Origem</strong>
+        <p>
+            Disponibilização do valor de R$ 50,00.
+        </p>
+    </div>
+
+    <div class="event">
+        <strong>07/10/2026 — Prazo acordado</strong>
+        <p>
+            Data combinada para devolução do valor.
+        </p>
+    </div>
+
+    <div class="event">
+        <strong>08/10/2026 — Prazo ultrapassado</strong>
+        <p>
+            O prazo acordado foi ultrapassado sem confirmação
+            de regularização.
+        </p>
+    </div>
+
+    <div class="event">
+        <strong>29/11/2026 — Atualização do registro</strong>
+        <p>
+            Pendência continua sem confirmação de pagamento.
+        </p>
+    </div>
+
+    <div class="event">
+        <strong>07/01/2027 — Prazo final voluntário</strong>
+        <p>
+            Data estabelecida para tentativa de resolução
+            antes de avaliar medidas legais.
+        </p>
+    </div>
+
+</div>
+
+</div>
+
+<!-- DESCRIÇÃO EDITÁVEL -->
+
+<div id="description" class="tab-content">
+
+<h3>📝 Descrição da ocorrência</h3>
+
+<p>
+    O campo abaixo permite editar e salvar a descrição
+    diretamente neste navegador.
+</p>
+
+<textarea id="descriptionText"></textarea>
+
+<div class="edit-buttons">
+
+    <button onclick="saveDescription()">
+        SALVAR ALTERAÇÕES
+    </button>
+
+    <button onclick="resetDescription()">
+        RESTAURAR ORIGINAL
+    </button>
+
+</div>
+
+</div>
+
+<!-- CONDIÇÕES -->
+
+<div id="conditions" class="tab-content">
+
+<h3>💰 Condições de regularização</h3>
+
+<div class="notice">
+
+    <strong>Valor original:</strong> R$ 50,00<br>
+
+    <strong>Juros:</strong> 0%<br>
+
+    <strong>Multa:</strong> R$ 0,00<br>
+
+    <strong>Encargos adicionais:</strong> nenhum<br>
+
+    <strong>Total solicitado:</strong> R$ 50,00
+
+</div>
+
+<p>
+    Apesar do prazo acordado ter sido ultrapassado,
+    a cobrança permanece limitada ao valor original
+    disponibilizado.
+</p>
+
+<p>
+    O credor optou por não acrescentar juros,
+    multas ou outros encargos ao valor solicitado.
+</p>
+
+<div class="notice">
+
+    <strong>Nota:</strong>
+
+    <p>
+        A cobrança permanece no valor original.
+        A ausência de encargos adicionais não representa
+        desistência do crédito nem esquecimento da pendência.
+    </p>
+
+</div>
+
+</div>
+
+<!-- SIMULAÇÃO -->
+
+<div id="simulation" class="tab-content">
+
+<h3>🏦 Simulação comparativa de crédito</h3>
+
+<p>
+    Abaixo, uma simulação meramente ilustrativa de quanto
+    R$ 50,00 representariam se submetidos a uma taxa hipotética
+    de crédito de 62,6% ao ano durante o período de atraso.
+</p>
+
+<div class="info">
+
+    <small>Valor original</small>
+    <strong>R$ 50,00</strong>
+
+</div>
+
+<div class="info">
+
+    <small>Taxa anual hipotética</small>
+    <strong>62,6% ao ano</strong>
+
+</div>
+
+<div class="info">
+
+    <small>Total estimado na simulação</small>
+    <strong id="bankTotal">Calculando...</strong>
+
+</div>
+
+<div class="info">
+
+    <small>Diferença hipotética</small>
+    <strong id="bankDifference">Calculando...</strong>
+
+</div>
+
+<div class="notice">
+
+    Esta simulação não representa juros legalmente exigidos,
+    não é uma cobrança adicional e não altera o valor
+    efetivamente solicitado.
+
+    <br><br>
+
+    O valor efetivamente cobrado continua sendo R$ 50,00.
+
+</div>
+
+</div>
+
+<!-- PEQUENAS CAUSAS / LEGAL -->
+
+<div id="legal" class="tab-content">
+
+<h3>⚖️ Possíveis medidas legais</h3>
+
+<div class="notice">
+
+    <strong>Possibilidade de cobrança pelo Juizado Especial Cível</strong>
+
+    <p>
+        Caso não haja regularização voluntária, o credor poderá
+        avaliar a utilização dos meios legais disponíveis para
+        buscar a recuperação do valor.
+    </p>
+
+</div>
+
+<h3>O que é o Juizado Especial Cível?</h3>
+
+<p>
+    Popularmente conhecido como "pequenas causas", o Juizado
+    Especial Cível permite que cidadãos busquem solução para
+    determinadas demandas de menor complexidade.
+</p>
+
+<h3>Lei nº 9.099/1995</h3>
+
+<p>
+    A Lei dos Juizados Especiais prevê competência para causas
+    de menor complexidade, observados os limites legais.
+</p>
+
+<ul>
+
+    <li>
+        Até 40 salários mínimos para causas dentro
+        da competência do Juizado Especial Cível.
+    </li>
+
+    <li>
+        Até 20 salários mínimos, em regra, é possível
+        ajuizar sem advogado.
+    </li>
+
+    <li>
+        Em primeiro grau, o acesso normalmente não exige
+        pagamento de custas iniciais, ressalvadas
+        as hipóteses legais.
+    </li>
+
+</ul>
+
+<h3>Possíveis etapas</h3>
+
+<div class="timeline">
+
+    <div class="event">
+        <strong>1. Organização documental</strong>
+        <p>
+            Comprovantes, conversas e registros do acordo.
+        </p>
+    </div>
+
+    <div class="event">
+        <strong>2. Tentativa de resolução</strong>
+        <p>
+            Busca de pagamento ou acordo entre as partes.
+        </p>
+    </div>
+
+    <div class="event">
+        <strong>3. Eventual conciliação</strong>
+        <p>
+            Possibilidade de tentativa formal de acordo.
+        </p>
+    </div>
+
+    <div class="event">
+        <strong>4. Eventual ajuizamento</strong>
+        <p>
+            Caso não haja solução, poderá ser avaliada
+            a apresentação da demanda ao Juizado competente.
+        </p>
+    </div>
+
+</div>
+
+<div class="notice">
+
+    <strong>AVISO DE PRAZO</strong>
+
+    <p>
+        O prazo concedido para regularização voluntária
+        termina em 07/01/2027.
+    </p>
+
+    <p>
+        Caso a pendência permaneça sem solução após essa data,
+        poderão ser iniciadas as providências legais cabíveis,
+        incluindo eventual ajuizamento no Juizado Especial Cível.
+    </p>
+
+    <strong>
+        Este aviso não significa que exista processo ajuizado.
+    </strong>
+
+</div>
+
+<p>
+
+    Informações oficiais:
+
+    <br>
+
+    <a href="https://www.tjsc.jus.br/juizados-especiais"
+       target="_blank">
+       Tribunal de Justiça de Santa Catarina — Juizados Especiais
+    </a>
+
+</p>
+
+</div>
+
+<!-- AVISO SOBRE REGISTROS -->
+
+<div class="notice">
+
+<h3>📁 Aviso sobre preservação de registros</h3>
+
+<p>
+
+    As comunicações relacionadas à pendência, comprovantes
+    de transferência, mensagens, acordos e demais registros
+    pertinentes poderão ser preservados para documentação
+    dos fatos e utilizados como elementos de prova,
+    se necessário, em eventual procedimento de cobrança.
+
+</p>
+
+<p>
+
+    Este registro é particular e informativo.
+    Não constitui intimação, notificação judicial,
+    documento de órgão público ou indicação de que
+    exista processo em andamento.
+
+</p>
+
+</div>
+
+<!-- PAGAMENTO -->
+
+<h3>💳 Regularização</h3>
+
+<button class="action pay" onclick="pay()">
+
+    REGULARIZAR — R$ 50,00
+
+</button>
+
+<button class="action decline" onclick="decline()">
+
+    NÃO REGULARIZAR AGORA
+
+</button>
+
+<div id="response"></div>
+
+</div>
+
+
+<!-- MODAL PIX -->
+
+<div id="pixModal" class="pix-overlay" role="dialog" aria-modal="true" aria-labelledby="pixTitle">
+
+    <div class="pix-box">
+
+        <h2 id="pixTitle">Regularizar pendência</h2>
+
+        <p class="subtitle">
+            Pagamento do valor original em aberto
+        </p>
+
+        <div class="pix-amount">
+            R$ 50,00
+        </div>
+
+        <div class="pix-qr">
+
+            <img id="pixQrImage"
+                 src="pix-qrcode.png"
+                 alt="QR Code Pix"
+                 onerror="this.style.display='none';document.getElementById('pixPlaceholder').style.display='block';">
+
+            <div id="pixPlaceholder" class="pix-placeholder">
+
+                QR Code reservado.<br>
+                Adicione sua imagem <b>pix-qrcode.png</b><br>
+                na mesma pasta do HTML.
+
+            </div>
+
+        </div>
+
+        <p class="subtitle">
+            Escaneie o QR Code ou copie o código Pix abaixo.
+        </p>
+
+        <div class="pix-code-label">
+            PIX COPIA E COLA
+        </div>
+
+        <div id="pixCodeDisplay" class="pix-code">
+            COLE_SEU_PIX_AQUI
+        </div>
+
+        <button class="pix-copy" onclick="copyPixCode()">
+            📋 COPIAR PIX
+        </button>
+
+        <div id="pixFeedback" class="pix-feedback"></div>
+
+        <button class="pix-close" onclick="closePix()">
+            Fechar
+        </button>
+
+    </div>
+
+</div>
+
+<div class="footer">
+
+    CENTRAL PARTICULAR DE REGULARIZAÇÃO FINANCEIRA
+
+    <br>
+
+    Registro privado — não representa instituição
+    financeira ou órgão judicial.
+
+</div>
+
+</div>
+
+<script>
+
+// ==============================
+// CONFIGURAÇÕES
+// ==============================
+
+const LOAN_DATE = "2026-10-04";
+
+const DUE_DATE = "2026-10-07";
+
+const FINAL_DATE = "2027-01-07";
+
+const ORIGINAL_AMOUNT = 50;
+
+const ANNUAL_RATE = 0.626;
+
+// PIX — preencha quando quiser
+const PIX_COPIA_E_COLA = "COLE_SEU_PIX_AQUI";
+const PIX_QR_CODE = "pix-qrcode.png";
+
+
+// ==============================
+// DESCRIÇÃO ORIGINAL
+// ==============================
+
+const originalDescription = `Em 04/10/2026 foi disponibilizado o valor de R$ 50,00, com acordo de devolução até 07/10/2026.
+
+Até a data de atualização deste registro, a devolução do valor não foi confirmada.
+
+O prazo acordado foi ultrapassado.
+
+A cobrança permanece pelo valor original de R$ 50,00, sem juros, multas ou encargos adicionais.
+
+O credor aguarda a regularização voluntária e, caso não haja resolução até 07/01/2027, poderá avaliar o início das providências legais cabíveis.`;
+
+
+// ==============================
+// CONTADOR DE ATRASO
+// ==============================
+
+function dateOnly(dateString) {
+
+    const [year, month, day] = dateString.split("-").map(Number);
+
+    return new Date(year, month - 1, day);
+
+}
+
+function daysBetween(start, end) {
+
+    const difference = end.getTime() - start.getTime();
+
+    return Math.floor(difference / (1000 * 60 * 60 * 24));
+
+}
+
+function updateCounters() {
+
+    const today = new Date();
+
+    const todayDate = new Date(
+        today.getFullYear(),
+        today.getMonth(),
+        today.getDate()
+    );
+
+    const due = dateOnly(DUE_DATE);
+
+    const final = dateOnly(FINAL_DATE);
+
+    const delay = daysBetween(due, todayDate);
+
+    const remaining = daysBetween(todayDate, final);
+
+    const delayElement = document.getElementById("delay");
+
+    const deadlineElement = document.getElementById("deadline");
+
+    const deadlineMessage = document.getElementById("deadlineMessage");
+
+    const status = document.getElementById("status");
+
+
+    if (delay > 0) {
+
+        delayElement.innerText = delay + " DIAS DE ATRASO";
+
+    } else if (delay === 0) {
+
+        delayElement.innerText = "VENCE HOJE";
+
+    } else {
+
+        delayElement.innerText =
+            Math.abs(delay) + " DIAS ATÉ O VENCIMENTO";
+
+    }
+
+
+    if (remaining > 0) {
+
+        deadlineElement.innerText =
+            remaining + " DIAS RESTANTES";
+
+        deadlineMessage.innerText =
+            "O prazo voluntário ainda está em andamento.";
+
+    } else if (remaining === 0) {
+
+        deadlineElement.innerText = "PRAZO ENCERRA HOJE";
+
+        deadlineMessage.innerText =
+            "Hoje é o último dia do prazo voluntário.";
+
+    } else {
+
+        deadlineElement.innerText =
+            "PRAZO ENCERRADO";
+
+        deadlineMessage.innerText =
+            "O prazo encerrou há " +
+            Math.abs(remaining) +
+            " dias. Caso não tenha ocorrido regularização, " +
+            "poderão ser avaliadas providências legais.";
+
+    }
+
+
+    if (remaining < 0) {
+
+        status.innerText = "● PRAZO VOLUNTÁRIO ENCERRADO";
+
+    } else {
+
+        status.innerText = "● PENDÊNCIA EM ABERTO";
+
+    }
+
+
+    // Simulação ilustrativa de taxa equivalente
+
+    const elapsedDays = Math.max(delay, 0);
+
+    const hypotheticalTotal =
+        ORIGINAL_AMOUNT *
+        Math.pow(1 + ANNUAL_RATE, elapsedDays / 365);
+
+    const difference =
+        hypotheticalTotal - ORIGINAL_AMOUNT;
+
+
+    document.getElementById("bankTotal").innerText =
+        hypotheticalTotal.toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        });
+
+
+    document.getElementById("bankDifference").innerText =
+        difference.toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        });
+
+}
+
+
+// ==============================
+// ABAS
+// ==============================
+
+function openTab(tabId, button) {
+
+    document.querySelectorAll(".tab-content").forEach(tab => {
+
+        tab.classList.remove("active");
+
+    });
+
+    document.querySelectorAll(".tabs button").forEach(btn => {
+
+        btn.classList.remove("active");
+
+    });
+
+
+    document.getElementById(tabId).classList.add("active");
+
+    button.classList.add("active");
+
+}
+
+
+// ==============================
+// EDITAR DESCRIÇÃO
+// ==============================
+
+const descriptionField =
+    document.getElementById("descriptionText");
+
+
+descriptionField.value =
+    localStorage.getItem("savedDescription") ||
+    originalDescription;
+
+
+function saveDescription() {
+
+    localStorage.setItem(
+        "savedDescription",
+        descriptionField.value
+    );
+
+    alert("Descrição salva neste navegador.");
+
+}
+
+
+function resetDescription() {
+
+    descriptionField.value = originalDescription;
+
+    localStorage.removeItem("savedDescription");
+
+    alert("Descrição restaurada.");
+
+}
+
+
+// ==============================
+// PAGAMENTO / PIX
+// ==============================
+
+function pay() {
+
+    const modal = document.getElementById("pixModal");
+
+    modal.classList.add("open");
+
+    const qr = document.getElementById("pixQrImage");
+
+    const placeholder = document.getElementById("pixPlaceholder");
+
+    qr.style.display = "block";
+
+    placeholder.style.display = "none";
+
+    qr.src = PIX_QR_CODE;
+
+    document.getElementById("pixCodeDisplay").textContent =
+        (PIX_COPIA_E_COLA && PIX_COPIA_E_COLA !== "COLE_SEU_PIX_AQUI")
+        ? PIX_COPIA_E_COLA
+        : "COLE_SEU_PIX_AQUI";
+
+    document.getElementById("pixFeedback").textContent = "";
+
+}
+
+
+function closePix() {
+
+    document.getElementById("pixModal").classList.remove("open");
+
+}
+
+
+async function copyPixCode() {
+
+    const pix = PIX_COPIA_E_COLA;
+
+    if (!pix || pix === "COLE_SEU_PIX_AQUI") {
+
+        document.getElementById("pixFeedback").textContent =
+            "O código Pix ainda não foi adicionado.";
+
+        return;
+
+    }
+
+    try {
+
+        await navigator.clipboard.writeText(pix);
+
+    } catch (err) {
+
+        const temporary = document.createElement("textarea");
+
+        temporary.value = pix;
+
+        document.body.appendChild(temporary);
+
+        temporary.select();
+
+        document.execCommand("copy");
+
+        temporary.remove();
+
+    }
+
+    document.getElementById("pixFeedback").textContent =
+        "Pix copiado para a área de transferência.";
+
+}
+
+
+// Fechar clicando fora do painel ou pressionando ESC
+
+document.getElementById("pixModal").addEventListener("click", function(event) {
+
+    if (event.target === this) closePix();
+
+});
+
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") closePix();
+
+});
+
+
+// ==============================
+// BOTÃO NÃO PAGAR
+// ==============================
+
+function decline() {
+
+    const response =
+        document.getElementById("response");
+
+    response.style.display = "block";
+
+    response.innerHTML = `
+        <strong>OPÇÃO REGISTRADA.</strong><br><br>
+
+        A pendência continua em aberto e o valor solicitado
+        permanece em R$ 50,00.<br><br>
+
+        Caso não consiga regularizar imediatamente,
+        poderá informar uma previsão concreta de pagamento.<br><br>
+
+        A ausência de resposta não encerra a pendência.
+    `;
+
+}
+
+
+// ==============================
+// INICIALIZAÇÃO
+// ==============================
+
+updateCounters();
+
+setInterval(updateCounters, 60000);
+
+</script>
+
+</body>
+</html>
